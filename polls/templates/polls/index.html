@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Sondages</title>
+</head>
+<body>
+  <h1>Sondages</h1>
+  {% for question in questions %}
+    <h2>{{ question.question_text }}</h2>
+    <form action="{% url 'polls:vote' question.id %}" method="post">
+      {% csrf_token %}
+      {% for choice in question.choice_set.all %}
+        <p>
+          <label>
+            <input type="radio" name="choice" value="{{ choice.id }}" required>
+            {{ choice.choice_text }} : {{ choice.votes }} vote(s)
+          </label>
+        </p>
+      {% endfor %}
+      <button type="submit">Voter</button>
+    </form>
+  {% empty %}
+    <p>Aucun sondage disponible.</p>
+  {% endfor %}
+</body>
+</html>
